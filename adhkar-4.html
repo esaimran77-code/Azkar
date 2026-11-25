@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adhkar</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;700&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e6;--card:#fffdf8;--tx:#1b2a24;--mu:#72806f;--ac:#0d6a50;--gold:#c9993b;--ok:#e3f1e6;--bd:#e8e0cd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1411;--card:#13201b;--tx:#ece8dc;--mu:#8fa196;--ac:#168061;--ok:#12301f;--bd:#22342c}}
+:root[data-theme="dark"]{--bg:#0b1411;--card:#13201b;--tx:#ece8dc;--mu:#8fa196;--ac:#168061;--ok:#12301f;--bd:#22342c}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,sans-serif;padding:12px;max-width:640px;margin:auto}
+.top{color:#fff;border-radius:26px;padding:20px 16px 14px;margin-bottom:12px;box-shadow:0 14px 30px -16px rgba(7,58,44,.7);background:radial-gradient(circle at 88% -10%,rgba(201,153,59,.4),transparent 52%),repeating-conic-gradient(from 45deg at 50% 50%,rgba(255,255,255,.04) 0 25%,transparent 0 50%) 0 0/26px 26px,linear-gradient(160deg,#0d6a50,#06382b)}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.ar-t{font-family:'Scheherazade New',serif;font-size:44px;color:#f1d58a;line-height:1.2}
+h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:26px;margin:0;letter-spacing:.3px}.brand p{flex-basis:100%;margin:0;font-size:12px;opacity:.75;letter-spacing:1.2px;text-transform:uppercase}
+#sum{font-size:12px;color:#f1d58a;margin:12px 0 10px;padding:6px 10px;background:rgba(0,0,0,.2);border-radius:10px}
+#st{font-size:14px;line-height:1.6}#st b{font-family:Fraunces,serif;font-size:17px;font-weight:600}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:11px;letter-spacing:.8px;text-transform:uppercase;opacity:.95;margin:12px 0}.times div{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 2px}.times b{display:block;font-size:13px;letter-spacing:0;text-transform:none;direction:ltr;margin-top:2px}
+.top select,.top .sm{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}.top option{color:#000}.top div[style]{font-size:13px}
+select,button{font:inherit;color:var(--tx)}select{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:6px 8px}
+.tabs{display:flex;gap:4px;margin:10px 0;position:sticky;top:6px;background:var(--card);padding:4px;border-radius:18px;border:1px solid var(--bd);box-shadow:0 8px 20px -14px rgba(0,0,0,.5);z-index:2}
+.tabs button{flex:1;padding:10px 4px;border:0;background:transparent;border-radius:14px;font-weight:600;font-size:13px}.tabs .on{background:var(--ac);color:#fff}
+.pg{height:8px;background:var(--bd);border-radius:8px;overflow:hidden}.pg i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#e8c776);border-radius:8px;transition:width .4s}#pr small{display:block;margin:6px 2px 12px;font-size:12px;color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 10px 24px -18px rgba(10,60,45,.5)}.card.done{background:var(--ok);border-left-color:var(--ac)}
+.meta{font:600 11px 'Plus Jakarta Sans','Noto Naskh Arabic',sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.ar{font-family:'Scheherazade New',Amiri,serif;font-size:29px;line-height:2.3;text-align:right;direction:rtl}
+.ref{font:400 14px 'Noto Naskh Arabic',serif;color:var(--mu);margin-top:6px;padding-top:8px;border-top:1px dashed var(--bd);direction:rtl;text-align:right}
+.row{display:flex;gap:8px;align-items:center;margin-top:14px}.sm{width:46px;height:46px;padding:0;border:1px solid var(--bd);background:var(--bg);border-radius:50%;font-size:17px}
+.fb .sm{width:auto;height:auto;border-radius:10px;padding:6px 10px;font-size:12px;margin:2px;display:inline-block}.fb{font-size:12px;opacity:.85;margin-top:10px;display:none}
+.tap{flex:1;height:54px;border:0;border-radius:18px;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:linear-gradient(90deg,rgba(201,153,59,.6) var(--p),transparent var(--p)),var(--ac);box-shadow:0 8px 18px -10px var(--ac)}.tap span{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}.tap b{font:700 22px Fraunces,serif;direction:ltr}.tap i{font-style:normal;font-size:14px;opacity:.75}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}th{color:var(--mu);font-weight:600}
+#ov{position:fixed;inset:0;background:#000;z-index:99;display:none;touch-action:manipulation;cursor:none}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:12px 18px;border-radius:14px;display:none;z-index:100}
+.loc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.loc select{flex:1 1 130px;min-width:0;height:40px;font-size:14px}.chip{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;height:40px;padding:0 14px;font-size:12px;font-weight:600;white-space:nowrap}.note{display:block;opacity:.7;font-size:11px;margin-top:8px}.ar-t{font-size:40px!important}.top{padding:16px 14px 12px!important}
+</style></head><body>
+<div class="top"><div class="brand"><span class="ar-t">أذكار</span><h1>Adhkar</h1><p>Morning &amp; Evening remembrance</p></div><div id="sum"></div>
+<div id="st" style="font-size:14px"></div>
+<div class="times" id="tm"></div>
+<div class="loc"><select id="city"></select><button class="chip" onclick="useLoc()">📍 Use my location</button><button class="chip" onclick="showFB($('.fb').style.display!=='block')">💾 Data file</button></div><small class="note">Asr: Shafi'i method · times calculated on your device</small><div class="fb"><div id="fs">…</div><button class="sm" onclick="newFile()">Create data file</button><button class="sm" onclick="connectFile()">Connect existing file</button><button class="sm" id="rc" style="display:none" onclick="reconnect()">Reconnect</button><button class="sm" onclick="exportJ()">Export</button><button class="sm" onclick="hideFB()">Close</button><label class="sm">Import<input type="file" id="imp" accept=".json" hidden></label></div></div>
+<div class="tabs" id="tabs"></div>
+<div id="pr"></div><div id="list"></div>
+<p style="font-size:12px;color:var(--mu);text-align:center">🕶 Stealth: tap anywhere to count. To exit, press and hold the top-left corner for 1.5 seconds.</p>
+<div id="ov"></div><div id="toast"></div>
+<script>
+const A=(m,e)=>`{${m}|${e}}`;
+const I=[
+{id:'f1',w:'f',c:1,t:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا',n:'فجر کے بعد'},
+{id:'a1',w:'b',c:1,t:'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',n:'آیۃ الکرسی'},
+{id:'a2',w:'b',c:3,t:'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ۝ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ۝ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ',n:'تینوں قل'},
+{id:'a3',w:'b',c:10,t:'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ'},
+{id:'a4',w:'b',c:7,t:'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ'},
+{id:'a5',w:'b',c:4,t:'اللَّهُمَّ إِنِّي '+A('أَصْبَحْتُ','أَمْسَيْتُ')+' أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ'},
+{id:'a6',w:'m',c:3,t:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ',n:'صرف صبح'},
+{id:'a7',w:'b',c:3,t:'رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ نَبِيًّا'},
+{id:'a8',w:'b',c:3,t:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ'},
+{id:'a9',w:'e',c:3,t:'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',n:'صرف شام'},
+{id:'a10',w:'b',c:3,t:'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ'},
+{id:'a13',w:'b',c:1,t:'اللَّهُمَّ مَا '+A('أَصْبَحَ','أَمْسَى')+' بِي مِنْ نِعْمَةٍ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ'},
+{id:'a14',w:'b',c:1,t:'اللَّهُمَّ بِكَ '+A('أَصْبَحْنَا','أَمْسَيْنَا')+' وَبِكَ '+A('أَمْسَيْنَا','أَصْبَحْنَا')+' وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ '+A('النُّشُورُ','الْمَصِيرُ')},
+{id:'a15',w:'b',c:1,t:A('أَصْبَحْنَا وَأَصْبَحَ','أَمْسَيْنَا وَأَمْسَى')+' الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي '+A('هَذَا الْيَوْمِ','هَذِهِ اللَّيْلَةِ')+' وَخَيْرَ مَا '+A('بَعْدَهُ','بَعْدَهَا')+'، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي '+A('هَذَا الْيَوْمِ','هَذِهِ اللَّيْلَةِ')+' وَشَرِّ مَا '+A('بَعْدَهُ','بَعْدَهَا')+'. رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَمِنْ سُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ'},
+{id:'a17',w:'b',c:1,t:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',n:'سید الاستغفار'},
+{id:'a19',w:'b',c:1,t:'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ أَبَدًا'},
+{id:'a20',w:'b',c:10,t:'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ'},
+{id:'a21',w:'b',c:100,t:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ'},
+{id:'a22',w:'b',c:100,t:'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ'},
+{id:'d1',w:'d',c:100,t:'سُبْحَانَ اللَّهِ'},
+{id:'d2',w:'d',c:100,t:'الْحَمْدُ لِلَّهِ'},
+{id:'d3',w:'d',c:100,t:'لَا إِلَهَ إِلَّا اللَّهُ'},
+{id:'d4',w:'d',c:100,t:'اللَّهُ أَكْبَرُ'},
+{id:'d5',w:'d',c:1000,t:'أَسْتَغْفِرُ اللَّهَ',n:'دن سے رات تک 1000 بار'}];
+const CITIES={'Lahore':[31.52,74.36],'Karachi':[24.86,67.01],'Islamabad':[33.68,73.05],'Rawalpindi':[33.6,73.04],'Peshawar':[34.01,71.58],'Quetta':[30.18,66.99],'Multan':[30.2,71.47],'Faisalabad':[31.42,73.08],'Hyderabad':[25.39,68.37],'Sialkot':[32.5,74.53],'Gujranwala':[32.16,74.19],'Sargodha':[32.08,72.67],'Bahawalpur':[29.4,71.68],'Abbottabad':[34.15,73.21],'Muzaffarabad':[34.37,73.47],'Gilgit':[35.92,74.31]};
+const $=s=>document.querySelector(s);
+let mem={};const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
+const dk=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');const today=()=>dk(new Date());
+let DATA;try{DATA=JSON.parse(ls.get('adhdata')||'')}catch(e){}
+DATA=DATA&&DATA.days?DATA:{v:1,days:{}};const day=d=>DATA.days[d]||(DATA.days[d]={c:{},late:{},done:{}});let S=day(today());
+
+const save=()=>{S=day(today());ls.set('adhdata',JSON.stringify(DATA));fileSave()};
+// prayer times
+function calc(lat,lng){const D=new Date(),tz=-D.getTimezoneOffset()/60,r=Math.PI/180;
+const doy=Math.floor((D-new Date(D.getFullYear(),0,0))/864e5),g=2*Math.PI/365*(doy-1);
+const eq=229.18*(7.5e-5+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+const dc=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+const noon=12-lng/15-eq/60+tz,ph=lat*r;
+const H=a=>Math.acos((Math.sin(a*r)-Math.sin(ph)*Math.sin(dc))/(Math.cos(ph)*Math.cos(dc)))/r/15;
+const asrA=Math.atan(1/(1+Math.tan(Math.abs(ph-dc))))/r;
+return{fajr:noon-H(-18),zawal:noon,asr:noon+H(asrA),maghrib:noon+H(-.833)+.017}}
+const fm=h=>{let m=Math.round(h*60),H=Math.floor(m/60)%24,M=m%60;return(H%12||12)+':'+String(M).padStart(2,'0')+(H<12?' AM':' PM')};
+let T,tab='d';
+function setCity(){const c=$('#city').value;ls.set('adhcity',c);const[a,b]=c.startsWith('gps')?c.slice(3).split(',').map(Number):CITIES[c];T=calc(a,b);
+$('#tm').innerHTML=[['Fajr',T.fajr],['Zawal',T.zawal],['Asr',T.asr],['Maghrib',T.maghrib]].map(x=>`<div>${x[0]}<b>${fm(x[1])}</b></div>`).join('');period()}
+function hm(h){const m=Math.round(Math.max(0,h)*60);return Math.floor(m/60)+'h '+m%60+'m'}
+function period(){const h=nowH();let p='d',s,r;
+if(h>=T.fajr&&h<T.zawal){p='m';s='Morning adhkar time (Fajr → Zawal)';r='Time left: '+hm(T.zawal-h)+' (until '+fm(T.zawal)+')'}
+else if(h>=T.asr&&h<T.maghrib){p='e';s='Evening adhkar time (Asr → Maghrib)';r='Time left: '+hm(T.maghrib-h)+' (until '+fm(T.maghrib)+')'}
+else{s='Outside the adhkar windows';const x=h<T.fajr?['Fajr',T.fajr]:h<T.asr?['Asr',T.asr]:['Fajr (tomorrow)',T.fajr+24];r='Next: '+x[0]+' in '+hm(x[1]-h)}
+$('#st').innerHTML='<b>'+s+'</b><br>'+r;if(!window._t){tab=p;window._t=1}render()}
+function addGps(a,b){const c=$('#city');let o=[...c.options].find(x=>x.value.startsWith('gps'));if(!o){o=document.createElement('option');c.add(o,0)}o.value='gps'+a+','+b;o.text='📍 My location';c.value=o.value}
+function useLoc(){$('#st').textContent='Finding your location…';navigator.geolocation.getCurrentPosition(p=>{addGps(p.coords.latitude,p.coords.longitude);setCity()},()=>{alert('Location unavailable. Allow location access or pick a city.');period()},{timeout:10000})}
+function init(){const c=$('#city');c.innerHTML=Object.keys(CITIES).map(k=>`<option>${k}</option>`).join('');c.onchange=setCity;const sv=ls.get('adhcity');if(sv&&sv.startsWith('gps'))addGps(...sv.slice(3).split(','));else c.value=CITIES[sv]?sv:'Lahore';setCity()}
+const key=(i)=>i.id+'_'+(i.w==='d'?'d':tab);
+const txt=t=>t.replace(/\{([^|]*)\|([^}]*)\}/g,(m,a,b)=>tab==='e'?b:a);
+function render(){S=day(today());$('#sum').textContent=sum();const tb=[['m','Morning'],['e','Evening'],['d','Day/Night'],['s','Stats']];
+$('#tabs').innerHTML=tb.map(x=>`<button class="${tab===x[0]?'on':''}" onclick="tab='${x[0]}';render()">${x[1]}</button>`).join('');
+const pe=$('#pr');if(tab==='m'||tab==='e'){const f=Math.round(frac(today(),tab)*100);pe.innerHTML='<div class="pg"><i style="width:'+f+'%"></i></div><small>'+f+'% of '+(tab==='m'?'morning':'evening')+' adhkar complete</small>'}else pe.innerHTML='';if(tab==='s'){stats();return}const L=I.filter(i=>tab==='d'?i.w==='d':tab==='m'?'bmf'.includes(i.w):'be'.includes(i.w));
+$('#list').innerHTML=L.map(i=>{const k=key(i),n=S.c[k]||0,dn=n>=i.c;
+return`<div class="card ${dn?'done':''}"><div class="meta">${i.n||''} • ×${i.c}</div><div class="ar">${txt(i.t)}</div>${REF[i.id]?'<div class="ref">📖 '+REF[i.id]+'</div>':''}
+<div class="row"><button class="sm" onclick="inc('${i.id}',-1)">−</button><button class="tap" style="--p:${Math.min(100,n/i.c*100)}%" onclick="inc('${i.id}',1)"><span>${dn?'✓ Done':'Tap'}</span><b>${n}<i> / ${i.c}</i></b></button>
+<button class="sm" title="Reset" onclick="if(confirm('Reset?'))inc('${i.id}',0)">↺</button><button class="sm" title="Stealth mode" onclick="stealth('${i.id}')">🕶</button></div></div>`}).join('')}
+function inc(id,d){bump(I.find(x=>x.id===id),d);render()}
+// stealth
+let sid=null,hold,wl;const ov=$('#ov');
+function stealth(id){sid=id;ov.style.display='block';document.body.style.overflow='hidden';try{document.documentElement.requestFullscreen()}catch(e){}
+try{navigator.wakeLock.request('screen').then(w=>wl=w).catch(()=>{})}catch(e){}}
+function leave(){ov.style.display='none';document.body.style.overflow='';try{wl&&wl.release()}catch(e){}try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
+const i=I.find(x=>x.id===sid),n=day(today()).c[key(i)]||0;render();const t=$('#toast');t.textContent='Count: '+n+' / '+i.c;t.style.display='block';setTimeout(()=>t.style.display='none',4000)}
+ov.addEventListener('pointerdown',e=>{if(e.clientX<90&&e.clientY<90){hold=setTimeout(leave,1500)}else bump(I.find(x=>x.id===sid),1)});
+['pointerup','pointercancel','pointerleave'].forEach(v=>ov.addEventListener(v,()=>clearTimeout(hold)));
+ov.addEventListener('contextmenu',e=>e.preventDefault());
+
+const REF={f1:'سنن ابن ماجہ: 925',a1:'البقرہ: 255 · مستدرک حاکم: 2064',a2:'ابوداؤد: 5082',a3:'ابوداؤد: 5077',a4:'ابوداؤد: 5081',a5:'ابوداؤد: 5078',a6:'مسلم: 6913',a7:'مسند احمد: 18967',a8:'ابوداؤد: 5088',a9:'ترمذی: 3604',a10:'ابوداؤد: 5090',a13:'ابوداؤد: 5073',a14:'ترمذی: 3391',a15:'مسلم: 6907',a17:'بخاری: 6306',a19:'مستدرک حاکم: 2000',a20:'سنن نسائی: 1293 · مجمع الزوائد: 17022',a21:'مسلم: 6843',a22:'السلسلہ الصحیحہ: 1452'};
+const nowH=()=>{const n=new Date();return n.getHours()+n.getMinutes()/60};
+const items=p=>I.filter(i=>p==='m'?'bmf'.includes(i.w):'be'.includes(i.w));
+function bump(i,d){S=day(today());const k=key(i),p=i.w==='d'?'d':tab;S.c[k]=d===0?0:Math.max(0,(S.c[k]||0)+d);
+if(p!=='d'){const n=nowH();if(d>0&&!(p==='m'?n>=T.fajr&&n<T.zawal:n>=T.asr&&n<T.maghrib))S.late[p]=1;
+S.done[p]=items(p).every(x=>(S.c[x.id+'_'+p]||0)>=x.c)?(S.done[p]||new Date().toTimeString().slice(0,5)):0}
+save()}
+const frac=(d,p)=>{const c=(DATA.days[d]||{c:{}}).c,L=items(p);return L.filter(i=>(c[i.id+'_'+p]||0)>=i.c).length/L.length};
+const dkeys=n=>{const a=[];for(let i=0;i<n;i++){const x=new Date();x.setDate(x.getDate()-i);a.push(dk(x))}return a};
+function cell(d,p){const f=frac(d,p),y=DATA.days[d]||{done:{},late:{}};return f>=1?'✓ '+(y.done[p]||'')+(y.late[p]?' (late)':' on time'):f>0?Math.round(f*100)+'%':'✗'}
+function sum(){const K=dkeys(7);let st=0;for(const d of dkeys(365)){if(frac(d,'m')>=1&&frac(d,'e')>=1)st++;else if(d!==today())break}
+return 'Last 7 days — Morning: '+K.filter(d=>frac(d,'m')>=1).length+'/7 · Evening: '+K.filter(d=>frac(d,'e')>=1).length+'/7 · Streak: '+st+' day(s)'}
+function stats(){$('#list').innerHTML='<div class="card"><table><tr><th>Date</th><th>Morning</th><th>Evening</th></tr>'+dkeys(14).map(d=>`<tr><td>${d.slice(5)}</td><td>${cell(d,'m')}</td><td>${cell(d,'e')}</td></tr>`).join('')+'</table><div class="meta" style="margin-top:8px">✓ = all adhkar completed · late = counted outside the time window · % = partial</div></div>'}
+function mergeIn(t){try{const o=JSON.parse(t);if(!o.days)return;for(const d in o.days){const a=o.days[d],b=DATA.days[d];if(!b){DATA.days[d]=a;continue}for(const k in a.c)b.c[k]=Math.max(b.c[k]||0,a.c[k]);Object.assign(b.late,a.late||{});for(const p in a.done||{})if(a.done[p]&&!b.done[p])b.done[p]=a.done[p]}S=day(today());ls.set('adhdata',JSON.stringify(DATA));render()}catch(e){fstat('Invalid file')}}
+const idb=()=>new Promise((r,j)=>{const q=indexedDB.open('adhkar',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=j});
+const idbGet=async k=>{const d=await idb();return new Promise(r=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()})};
+const idbSet=async(k,v)=>{const d=await idb();return new Promise(r=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=r;t.onerror=r})};
+let FH=null,ft;const fstat=m=>$('#fs').textContent=m;
+function fileSave(){clearTimeout(ft);ft=setTimeout(async()=>{if(!FH)return;try{const w=await FH.createWritable();await w.write(JSON.stringify(DATA,null,1));await w.close();fstat('Saved to '+FH.name+' ✓')}catch(e){fstat('File write failed — tap Reconnect');$('#rc').style.display=''}},500)}
+const showFB=v=>$('.fb').style.display=v?'block':'none';const hideFB=()=>{ls.set('adhskip','1');showFB(0)};
+const JT=[{accept:{'application/json':['.json']}}];
+async function newFile(){try{FH=await showSaveFilePicker({suggestedName:'adhkar-data.json',types:JT});await idbSet('fh',FH);fileSave();showFB(0)}catch(e){fstat('File picker not supported here — use Export / Import')}}
+async function connectFile(){try{const[h]=await showOpenFilePicker({types:JT});await h.requestPermission({mode:'readwrite'});FH=h;await idbSet('fh',h);mergeIn(await(await h.getFile()).text());fileSave();fstat('Connected '+h.name+' ✓');showFB(0)}catch(e){fstat('File picker not supported here — use Export / Import')}}
+async function reconnect(){try{await FH.requestPermission({mode:'readwrite'});mergeIn(await(await FH.getFile()).text());fileSave();$('#rc').style.display='none';showFB(0)}catch(e){fstat('Permission denied')}}
+function exportJ(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DATA,null,1)],{type:'application/json'}));a.download='adhkar-data.json';a.click()}
+$('#imp').onchange=async e=>{mergeIn(await e.target.files[0].text())};
+(async()=>{try{const h=await idbGet('fh');if(!h){fstat('No data file connected (data stays in this browser)');if(!ls.get('adhskip'))showFB(1);return}FH=h;if(await h.queryPermission({mode:'readwrite'})==='granted'){mergeIn(await(await h.getFile()).text());fstat('Connected '+h.name+' ✓');showFB(0)}else{showFB(1);fstat('Tap Reconnect to allow access to '+h.name);$('#rc').style.display=''}}catch(e){fstat('No data file connected');if(!ls.get('adhskip'))showFB(1)}})();
+init();setInterval(()=>{if(ov.style.display!=='block')period()},60000);
+</script></body></html>
