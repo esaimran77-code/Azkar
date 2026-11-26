@@ -2,6 +2,8 @@
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Adhkar</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1b2a24">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;700&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f1e6;--card:#fffdf8;--tx:#1b2a24;--mu:#72806f;--ac:#0d6a50;--gold:#c9993b;--ok:#e3f1e6;--bd:#e8e0cd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -144,4 +146,11 @@ function exportJ(){const a=document.createElement('a');a.href=URL.createObjectUR
 $('#imp').onchange=async e=>{mergeIn(await e.target.files[0].text())};
 (async()=>{try{const h=await idbGet('fh');if(!h){fstat('No data file connected (data stays in this browser)');if(!ls.get('adhskip'))showFB(1);return}FH=h;if(await h.queryPermission({mode:'readwrite'})==='granted'){mergeIn(await(await h.getFile()).text());fstat('Connected '+h.name+' ✓');showFB(0)}else{showFB(1);fstat('Tap Reconnect to allow access to '+h.name);$('#rc').style.display=''}}catch(e){fstat('No data file connected');if(!ls.get('adhskip'))showFB(1)}})();
 init();setInterval(()=>{if(ov.style.display!=='block')period()},60000);
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(console.error);
+  });
+}
 </script></body></html>
