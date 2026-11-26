@@ -1,0 +1,9 @@
+{
+  "name": "Adhkar - Morning & Evening Remembrance",
+  "short_name": "Adhkar",
+  "start_url": "./adhkar-4.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e6",
+  "theme_color": "#1b2a24"
+}
